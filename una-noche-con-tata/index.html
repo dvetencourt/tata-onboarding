@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="description" content="Una función online de Soy Tata sobre la empresa y los emprendedores detrás de la harina precocida.">
+  <link rel="canonical" href="https://soytata.xyz/una-noche-con-tata/">
+  <link rel="stylesheet" href="../assets/tata.css">
+  <title>Una noche con Tata | La historia de la arepa</title>
+  <script src="../assets/tata-reservas.js" defer></script>
+</head>
+<body data-producto="una-noche-con-tata">
+  <header><div class="wrap mast"><span class="brand">soy tata.</span><span class="label preview">Reserva sin pagar</span></div></header>
+  <main class="wrap">
+    <div class="hero">
+      <div>
+        <p class="label">Una noche con Tata · Función online</p>
+        <h1>La historia de la arepa, en una sola noche.</h1>
+        <p class="lead">Acompáñame a descubrir cómo una empresa venezolana llevó la harina precocida a nuestra mesa. Después de la historia, abrimos la conversación.</p>
+        <a class="cta" href="#entrada">Reservar gratis</a>
+      </div>
+      <figure class="object ticket" aria-label="Concepto tipográfico de la entrada">
+        <span class="label">Una noche con Tata</span>
+        <strong>El negocio detrás de la arepa.</strong>
+        <span class="detail">Función piloto online · 45 minutos</span>
+      </figure>
+    </div>
+    <section class="band">
+      <h2>Lo que vas a vivir</h2>
+      <p>Una función de 45 minutos: la historia narrada por Tata, material de archivo y una conversación sobre las decisiones que hicieron posible el negocio y los recuerdos que dejó en nuestras casas.</p>
+      <p>La función se plantea para que puedas verla desde tu teléfono o computador y compartirla con quien esté contigo.</p>
+    </section>
+    <section class="band">
+      <h2>La primera función</h2>
+      <section class="note reservation" id="entrada" aria-labelledby="titulo-reserva">
+        <h3 id="titulo-reserva">Reserva gratis</h3>
+        <p>Déjanos tu correo para avisarte si abrimos la venta y compartirte el precio y los detalles. La reserva es gratuita y sin compromiso.</p>
+        <form data-reservation hidden>
+          <label for="reserva-email">Tu correo</label>
+          <div class="reservation-fields">
+            <input id="reserva-email" name="email" type="email" autocomplete="email" maxlength="254" required aria-describedby="reserva-uso">
+            <button type="submit" class="cta">Reservar gratis</button>
+          </div>
+          <div hidden aria-hidden="true">
+            <label for="reserva-sitio">Deja este campo vacío</label>
+            <input id="reserva-sitio" name="sitio" type="text" tabindex="-1" autocomplete="off">
+          </div>
+          <p class="reservation-use" id="reserva-uso">Soy Tata usará tu correo para contactarte sobre esta reserva.</p>
+        </form>
+        <p role="status" aria-live="polite" data-reservation-status></p>
+        <noscript><p>Activa JavaScript para enviar tu reserva.</p></noscript>
+      </section>
+    </section>
+    <section class="band" aria-labelledby="preguntas">
+      <h2 id="preguntas">Preguntas sobre la función</h2>
+      <details><summary>¿La puedo ver fuera de Venezuela?</summary><p>La función se plantea online. Publicaremos el horario de Caracas y cómo acceder desde otros países.</p></details>
+      <details><summary>¿Necesito instalar algo?</summary><p>El formato previsto es un enlace para verla desde el navegador.</p></details>
+      <details><summary>¿Habrá grabación?</summary><p>Lo confirmaremos al abrir la venta junto con el resto de los detalles de acceso.</p></details>
+    </section>
+  </main>
+  <footer><div class="wrap">Soy Tata · Historias venezolanas</div></footer>
+</body>
+</html>
