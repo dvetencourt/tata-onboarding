@@ -37,12 +37,11 @@ h1 em { color: var(--accent); font-weight: inherit; }
 .button { display: inline-flex; align-items: center; justify-content: center; gap: 18px; min-height: 54px; padding: 13px 20px; border: 1px solid transparent; border-radius: 7px; background: var(--accent); color: #26180e; font: inherit; font-weight: 800; cursor: pointer; text-decoration: none; }
 .button:hover { background: #ffdb99; }
 .price-note { color: var(--muted); font-size: .93rem; }
-.hero-film { position: relative; margin: 0; isolation: isolate; background: #42291b; min-width: 0; }
-.hero-film img { width: 100%; aspect-ratio: 4/4.65; height: auto; object-fit: cover; object-position: 45%; border: 1px solid var(--edge); }
-.hero-film figcaption { position: absolute; inset: auto 0 0; padding: 40px 22px 20px; background: linear-gradient(transparent, #190f0bf5); color: white; }
-.hero-film figcaption span, .hero-film figcaption strong { display: block; }
-.hero-film figcaption span { font-size: .75rem; font-weight: 650; margin-bottom: 4px; }
-.hero-film figcaption strong { font: 500 clamp(1.3rem, 2.7vw, 2.05rem)/1.1 Georgia, serif; }
+.hero-film { width: min(100%, 365px); margin: 0 auto; min-width: 0; }
+.instagram-reel { display: block; width: 100%; height: clamp(510px, 184vw, 675px); border: 0; border-radius: 8px; background: #fff; }
+.hero-film figcaption { margin-top: 9px; font-size: .82rem; }
+.sample-reel { display: grid; grid-template-columns: minmax(0, 365px) minmax(0, 1fr); align-items: center; gap: clamp(18px, 5vw, 50px); }
+.sample-reel p:not(.eyebrow) { max-width: 35ch; line-height: 1.58; }
 .reach { padding-block: 21px 30px; border-top: 1px solid var(--edge); }
 .reach dl { display: grid; grid-template-columns: 1fr 1fr 1.25fr; gap: 14px; margin: 0; }
 .reach dl div { display: flex; flex-direction: column-reverse; gap: 5px; }
@@ -54,21 +53,15 @@ h1 em { color: var(--accent); font-weight: inherit; }
 .section-head > p:last-child { max-width: 62ch; line-height: 1.6; margin: 19px 0 0; }
 h2 { font-size: clamp(2.35rem, 5vw, 4.55rem); }
 .example .eyebrow { color: #702a68; }
-.shots, .kit-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
-.shots figure { margin: 0; background: #fff8ee; border: 1px solid #c3a998; }
-.shots img { width: 100%; height: auto; aspect-ratio: 16/9; }
-.shots figcaption { padding: 19px 18px 18px; }
-.shots .eyebrow { margin-bottom: 8px; }
+.kit-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
 h3 { margin: 0 0 8px; line-height: 1.15; letter-spacing: -.03em; font-size: 1.28rem; }
-.shots figcaption p:last-child, .kit-grid p, .faq p { line-height: 1.55; margin: 0; }
-.sample-note { color: #6f4d42; font-size: .8rem; margin-top: 14px; }
 .exercise { background: #ecd8c7; max-width: 750px; margin-top: 25px; padding: 0 17px; }
 details summary { cursor: pointer; font-weight: 750; padding-block: 15px; line-height: 1.4; }
 .exercise li { margin-bottom: 8px; }
 .exercise[open] { padding-bottom: 16px; }
 .method { padding-block: 74px; }
 .kit-grid article { border-top: 1px solid var(--edge); padding: 18px 10px 0 0; }
-.kit-grid p { color: var(--muted); }
+.kit-grid p, .faq p { line-height: 1.55; margin: 0; color: var(--muted); }
 .offer, .example { scroll-margin-top: 18px; }
 .offer-box { display: grid; grid-template-columns: 1.35fr 1fr; gap: 46px; align-items: center; background: #351f31; border: 1px solid #795472; padding: clamp(26px, 5.5vw, 60px); }
 .offer-box h2 { font-size: clamp(2.4rem, 4.6vw, 4.3rem); }
@@ -87,10 +80,8 @@ details summary { cursor: pointer; font-weight: 750; padding-block: 15px; line-h
 @media (max-width: 790px) {
   .wrap { width: calc(100% - 40px); }
   .hero { grid-template-columns: 1fr; padding-block: 48px; gap: 31px; }
-  .hero-film img { aspect-ratio: 5/3.2; }
   .example, .method { padding-block: 55px; }
-  .shots, .kit-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-  .shots figcaption { padding: 13px; }
+  .kit-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
   .offer-box { gap: 22px; }
 }
 @media (max-width: 550px) {
@@ -99,9 +90,8 @@ details summary { cursor: pointer; font-weight: 750; padding-block: 15px; line-h
   .hero .eyebrow { margin-bottom: 13px; }
   h1 { font-size: clamp(2.75rem, 12.15vw, 4.2rem); }
   .intro { margin-block: 17px 21px; }
-  .hero-film img { aspect-ratio: 4/3; }
-  .hero-film figcaption { padding: 32px 13px 13px; }
-  .shots, .kit-grid, .offer-box { grid-template-columns: 1fr; }
+
+  .kit-grid, .offer-box, .sample-reel { grid-template-columns: 1fr; }
   .kit-grid { gap: 24px; }
   .faq { padding-block: 53px 46px; }
 }

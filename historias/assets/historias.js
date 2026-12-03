@@ -20,7 +20,13 @@ if (!preview) {
 const bucket = visitor ? parseInt(visitor.slice(0, 2), 16) : Math.random() < 0.5 ? 0 : 1;
 const experiment = config.checkoutMode === "checkout-ab" ? "checkout-v1" : "header-v1";
 const fallbackVariant = experiment === "header-v1" && bucket % 2 ? "b" : "a";
-let variant = preview || fallbackVariant;
+let variant = experiment === "header-v1" ? preview || fallbackVariant : "a";
+const provider = experiment === "checkout-v1" &&
+  (preview ? preview === "b" : bucket % 4 >= 2) ? "whop" : "stripe";
+const displayedPrice = provider === "whop" ? "US$14" : "US$15";
+document.querySelectorAll("[data-checkout-price]").forEach((price) => {
+  price.textContent = displayedPrice;
+});
 const source = ["bio", "manychat"].includes(params.get("utm_medium")) ? params.get("utm_medium") : "otro";
 const buttons = document.querySelectorAll("[data-checkout]");
 const title = document.querySelector("#titular");
@@ -99,7 +105,6 @@ async function openCheckout(event) {
     return;
   }
   await ready;
-  const provider = config.checkoutMode === "checkout-ab" && bucket % 4 >= 2 ? "whop" : "stripe";
   const url = provider === "whop" ? config.whopUrl : config.stripeUrl;
   if (config.checkoutMode === "pending" || !url) {
     record("intent");
