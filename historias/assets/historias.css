@@ -42,6 +42,10 @@ h1 em { color: var(--accent); font-weight: inherit; }
 .hero-film figcaption { margin-top: 9px; font-size: .82rem; }
 .sample-reel { display: grid; grid-template-columns: minmax(0, 365px) minmax(0, 1fr); align-items: center; gap: clamp(18px, 5vw, 50px); }
 .sample-reel p:not(.eyebrow) { max-width: 35ch; line-height: 1.58; }
+.gallery-heading { margin-top: 43px; }
+.gallery-note { margin: 0 0 16px; line-height: 1.5; }
+.reel-gallery { display: grid; grid-auto-flow: column; grid-auto-columns: min(88%, 345px); align-items: start; gap: 16px; overflow-x: auto; scroll-snap-type: x proximity; padding-bottom: 14px; }
+.reel-gallery .hero-film { width: 100%; scroll-snap-align: start; }
 .reach { padding-block: 21px 30px; border-top: 1px solid var(--edge); }
 .reach dl { display: grid; grid-template-columns: 1fr 1fr 1.25fr; gap: 14px; margin: 0; }
 .reach dl div { display: flex; flex-direction: column-reverse; gap: 5px; }
