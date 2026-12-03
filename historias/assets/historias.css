@@ -26,10 +26,11 @@ a { color: inherit; }
 .brand small { margin-left: 7px; padding-left: 9px; border-left: 1px solid var(--edge); font-size: 12px; color: var(--muted); font-weight: 550; letter-spacing: .015em; }
 .quiet-link { text-underline-offset: .25em; text-decoration-thickness: 1px; font-weight: 650; }
 .site-header .quiet-link { font-size: .85rem; }
-.hero { display: grid; grid-template-columns: minmax(0, .98fr) minmax(0, 1fr); gap: clamp(30px, 6vw, 82px); align-items: center; padding-block: 78px 88px; }
+.hero { display: grid; grid-template-columns: minmax(0, .98fr) minmax(0, 1fr); gap: clamp(30px, 6vw, 82px); align-items: center; padding-block: 64px 55px; }
 .eyebrow { font-size: .72rem; text-transform: uppercase; letter-spacing: .16em; font-weight: 800; margin: 0 0 17px; color: var(--purple); }
 h1, h2 { font-family: Georgia, "Times New Roman", serif; font-weight: 500; letter-spacing: -.065em; margin: 0; line-height: .99; text-wrap: balance; }
 h1 { font-size: clamp(3.2rem, 5.9vw, 6.25rem); }
+h1.assigning { visibility: hidden; }
 h1 em { color: var(--accent); font-weight: inherit; }
 .intro { color: var(--muted); font-size: clamp(1.05rem, 1.65vw, 1.23rem); line-height: 1.55; max-width: 38ch; margin: 24px 0 27px; }
 .hero-actions { display: flex; gap: 15px; align-items: center; flex-wrap: wrap; }
@@ -42,6 +43,12 @@ h1 em { color: var(--accent); font-weight: inherit; }
 .hero-film figcaption span, .hero-film figcaption strong { display: block; }
 .hero-film figcaption span { font-size: .75rem; font-weight: 650; margin-bottom: 4px; }
 .hero-film figcaption strong { font: 500 clamp(1.3rem, 2.7vw, 2.05rem)/1.1 Georgia, serif; }
+.reach { padding-block: 21px 30px; border-top: 1px solid var(--edge); }
+.reach dl { display: grid; grid-template-columns: 1fr 1fr 1.25fr; gap: 14px; margin: 0; }
+.reach dl div { display: flex; flex-direction: column-reverse; gap: 5px; }
+.reach dd { margin: 0; font: 500 clamp(1.45rem, 3.7vw, 3.5rem)/1 Georgia, serif; color: var(--accent); letter-spacing: -.055em; }
+.reach dt { color: var(--ink); font-size: .85rem; line-height: 1.35; }
+.reach p { color: var(--muted); font-size: .73rem; margin: 13px 0 0; }
 .example { padding-block: 76px; background: var(--soft); color: var(--dark); }
 .section-head { max-width: 700px; margin-bottom: 32px; }
 .section-head > p:last-child { max-width: 62ch; line-height: 1.6; margin: 19px 0 0; }
