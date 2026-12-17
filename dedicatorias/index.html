@@ -107,10 +107,12 @@ figure{width:min(85%,300px);margin:auto}.row{margin-top:0}.grid{gap:8px}#card{pa
 <p class="note">Si el chat no abre, entra al <a target="_blank" rel="noopener noreferrer" href="https://www.instagram.com/soy.tata.ai/">perfil de Soy Tata</a> y toca «Mensaje».</p>
 <p class="note"><strong>Al pagar</strong> verás «I.A» en VEX Pay y el equivalente de US$5 en bolívares. Si ya pagaste, avísanos en el mismo chat. Nunca compartas claves ni códigos bancarios por mensaje.</p></div>
 </section>
-</main><footer>Soy Tata · Historias de Venezuela</footer>
+</main><footer>Soy Tata · Historias de Venezuela
+<p hidden id="kit"><a href="/historias/?kit=1">¿Buscas el kit para crear videos? Entra aquí</a></p></footer>
 <script>
 const el=id=>document.getElementById(id), story=el('story'), video=el('example');
 const q=new URLSearchParams(location.search), chapters=[...document.querySelectorAll('[data-start]')];
+el('kit').hidden=q.get('desde')!=='historias';
 const chapter=/^[1-4]$/.test(q.get('cap'))?Number(q.get('cap')):1;
 const origin=({ig:'IG',reel:'RL',bio:'BI',dm:'DM',yt:'YT',wa:'WA',prueba:'TEST'})[q.get('origen')];
 const source=typeof origin==='string'?origin:'WEB';

@@ -22,9 +22,15 @@ function obtenerVisitante() {
 // Instagram identifica el enlace del perfil incluso cuando la app añade fbclid.
 const entradaBio = !pagina && !vista && params.get("utm_content") === "link_in_bio"
   && ["ig", "instagram"].includes(params.get("utm_source"));
-const visitante = vista || entradaBio ? null : obtenerVisitante();
+// En navegadores que eliminan los UTM, la bio queda igual que una visita directa.
+// Se mantiene el acceso al kit y no se atribuyen esas visitas a Instagram.
+const sinCampana = !pagina && !vista && !location.hash &&
+  [...params.keys()].every(k => k === "fbclid" || k === "igsh");
+const visitante = vista || entradaBio || sinCampana ? null : obtenerVisitante();
 if (entradaBio) {
   location.replace("/dedicatorias/?origen=bio");
+} else if (sinCampana) {
+  location.replace("/dedicatorias/?desde=historias");
 } else if (!pagina) {
   const primero = visitante ? parseInt(visitante[0], 16) : Math.floor(Math.random() * 16);
   const destino = new URL(ofertas[vista || (primero < 8 ? "a" : "b")] + "/", location.href);
