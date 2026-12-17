@@ -19,8 +19,13 @@ function obtenerVisitante() {
   }
 }
 
-const visitante = vista ? null : obtenerVisitante();
-if (!pagina) {
+// Instagram identifica el enlace del perfil incluso cuando la app añade fbclid.
+const entradaBio = !pagina && !vista && params.get("utm_content") === "link_in_bio"
+  && ["ig", "instagram"].includes(params.get("utm_source"));
+const visitante = vista || entradaBio ? null : obtenerVisitante();
+if (entradaBio) {
+  location.replace("/dedicatorias/?origen=bio");
+} else if (!pagina) {
   const primero = visitante ? parseInt(visitante[0], 16) : Math.floor(Math.random() * 16);
   const destino = new URL(ofertas[vista || (primero < 8 ? "a" : "b")] + "/", location.href);
   destino.search = location.search;
