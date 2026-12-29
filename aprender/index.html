@@ -48,6 +48,7 @@ const examples=[
 const tabs=[...el('tabs').children];tabs.forEach((b,i)=>b.onclick=()=>{tabs.forEach(c=>c.setAttribute('aria-pressed',c===b));let [h,n,...a]=examples[i];el('hook').textContent=h;el('next').textContent=n;el('shots').innerHTML=a.map((s,k)=>'<p><b>'+['0–3 s','3–7 s','7–12 s'][k]+'</b>'+s+'</p>').join('')});tabs[0].click();
 const params=new URLSearchParams(location.search);
 const plans={"tata": "https://whop.com/checkout/plan_1S2ZySq1LyHFq", "web": "https://whop.com/checkout/plan_Sw21YVfwMlCw1", "diego": "https://whop.com/checkout/plan_rOhHFfY5jw9Hh"};
-const channel=params.get('utm_source')==='diego'?'diego':params.get('utm_source')==='tata'&&params.get('utm_medium')==='manychat'?'tata':'web';
+const source=params.get('origen')||location.hash.slice(1);
+const channel=source==='diego'?'diego':source==='manychat'?'tata':params.get('utm_source')==='diego'?'diego':params.get('utm_source')==='tata'&&params.get('utm_medium')==='manychat'?'tata':'web';
 document.querySelectorAll('[data-buy]').forEach(a=>a.href=plans[channel]);
 </script></html>
