@@ -1,54 +1,117 @@
 <!doctype html>
-<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Convierte una idea en una serie de Reels con IA. Kit de Soy Tata y guía de Diego Vetencourt. Acceso fundador por US$20 al mes.">
+<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Aprende a recrear con IA una historia que nadie grabó. Mira cómo hicimos el Reel de José Gregorio y prepara el tuyo con la guía de Soy Tata.">
 <link rel="canonical" href="https://soytata.xyz/aprender/"><meta property="og:title" content="Dirección con IA · Diego × Soy Tata"><meta property="og:image" content="https://soytata.xyz/aprender/assets/medico.jpg"><meta property="og:description" content="Aprende cómo hacemos los videos de Soy Tata y dirige tu primer Reel. Kit y guía incluidos.">
-<title>Dirección con IA · Diego × Soy Tata</title>
+<title>Cómo hacemos los videos de Soy Tata con IA · Diego Vetencourt</title>
+<script>
+(function(){
+  const query=new URLSearchParams(location.search), preview=query.get('vista');
+  const ref=query.get('origen')||location.hash.slice(1);
+  const origin=ref==='diego'||query.get('utm_source')==='diego'?'diego':
+    ref==='manychat'||(query.get('utm_source')==='tata'&&query.get('utm_medium')==='manychat')?'tata':'web';
+  const demo=preview==='a'||preview==='b', key='apr1';
+  let storage, group;
+  if(!demo) for(const area of ['localStorage','sessionStorage']){
+    try{
+      const db=window[area];
+      let value=db.getItem(key);
+      if(!/^[ab]_(web|diego|tata)$/.test(value||'')){
+        value=(Math.random()<.5?'a':'b')+'_'+origin;
+        db.setItem(key,value);
+      }
+      storage=db;group=value;break;
+    }catch{}
+  }
+  if(!group)group=(demo?preview:Math.random()<.5?'a':'b')+'_'+origin;
+  const [side,channel]=group.split('_');
+  document.documentElement.dataset.version=side;
+  const sent=new Set();
+  function count(event){
+    if(demo||location.hostname!=='soytata.xyz'||navigator.webdriver||document.visibilityState!=='visible'||navigator.globalPrivacyControl||navigator.doNotTrack==='1')return;
+    const name=key+'_'+event;
+    if(sent.has(name))return;
+    try{if(storage?.getItem(name))return}catch{}
+    sent.add(name);
+    try{storage?.setItem(name,'1')}catch{}
+    fetch('https://script.google.com/macros/s/AKfycbwZe5ElRaq95qWtvgZkAHAmi0wl1QbCXsRrFaRHxhR-J3L8zi4lKijUfrrzWQNX53XP5g/exec',{method:'POST',body:group+'_'+event,mode:'no-cors',credentials:'omit',keepalive:true,referrerPolicy:'no-referrer'}).catch(()=>{sent.delete(name);try{storage?.removeItem(name)}catch{}});
+  }
+  window.aprender={side,channel,demo,count};
+})();
+</script>
 <style>
+html[data-version="b"] .only-a,html:not([data-version="b"]) .only-b{display:none}
+
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#faf6ea;color:#182b27;font:18px/1.5 'Helvetica Neue',Arial,sans-serif}body,button{font-family:'Helvetica Neue',Arial,sans-serif}h1,h2,h3,p{margin:0}a{color:inherit}button,a{touch-action:manipulation}button{border:none;background:none;padding:0;color:inherit;cursor:pointer;font-size:inherit}button:focus-visible,a:focus-visible{outline:3px solid #12879c;outline-offset:4px}.wrap{width:min(1180px,90%);margin:auto}.mono,small{font:600 12px/1.45 ui-monospace,'Courier New',monospace;letter-spacing:.065em;text-transform:uppercase}header,.brand,nav,.actions,.stats,.bar{display:flex;align-items:center;gap:18px}header{height:82px;border-bottom:1px solid #182b2745;justify-content:space-between}.brand{font-size:20px;gap:10px;letter-spacing:-.6px;font-weight:700}.brand img{width:42px;height:42px;border-radius:50%;object-fit:cover}nav a{font-size:15px;text-decoration:none}.tag{color:#96321b}.hero{display:grid;grid-template-columns:1.15fr 1fr;align-items:center;gap:5%;padding:48px 0 52px}h1,h2{font-size:clamp(55px,5.7vw,85px);letter-spacing:-.065em;line-height:.99;font-weight:720;text-wrap:balance}h1{margin:20px 0 22px}em{font-family:Georgia,serif;letter-spacing:-.06em;font-weight:normal;color:#b93b1d}.lead{max-width:520px;font-size:clamp(18px,1.45vw,21px);line-height:1.45}.buy{display:inline-flex;align-items:center;justify-content:space-between;gap:28px;background:#b83d1e;color:#fff9ed;border-radius:8px;font-weight:650;letter-spacing:-.02em;padding:16px 22px;text-decoration:none}.buy:hover{background:#923018}.buy b{font-size:24px;line-height:1}.actions{margin-top:28px}.note{font-size:14px;line-height:1.5;color:#495e54;margin-top:10px}.screen{position:relative;display:grid;grid-template-columns:1fr 25%;gap:10px;align-items:stretch;max-width:470px;width:100%;justify-self:center}.film{position:relative;border-radius:13px;overflow:hidden;aspect-ratio:9/16;background:#172723;isolation:isolate}.film video{position:absolute;inset:0;object-fit:cover;height:100%;width:100%;display:block}.overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;text-align:left;padding:23px;width:100%;height:100%;background:linear-gradient(#100e074f,transparent 30%,transparent 58%,#0d110cee);color:white}.overlay strong{font:normal 34px/1.03 Georgia,serif;letter-spacing:-.035em;display:block;margin-bottom:8px}.play{position:absolute;left:50%;top:50%;width:70px;height:70px;border-radius:50%;transform:translate(-50%,-50%);background:#fff9e9;color:#202e28;text-align:center;line-height:70px;padding-left:4px;font-size:26px}.rack{display:grid;grid-template-rows:repeat(3,1fr);gap:11px}.pick{position:relative;border-radius:9px;overflow:hidden;color:#fff;background:#182b27}.pick img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.78;pointer-events:none}.pick span{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center;background:linear-gradient(transparent 50%,#141812d1);padding-bottom:10px;font-size:13px;font-weight:700}.pick[aria-pressed=true]{outline:3px solid #c24626;outline-offset:2px}.pick[aria-pressed=true] video{opacity:1}.numbers{background:#192e29;color:#fcf6e6;padding:34px 0 23px}.stats{justify-content:space-between;gap:24px}.stats div{display:grid}.stats b{font-size:clamp(32px,3.6vw,54px);letter-spacing:-.05em;line-height:1.2;color:#ffcb77}.numbers .note{color:#cddad0;font-size:13px;margin-top:16px}.chapter{padding:80px 0;border-bottom:1px solid #182b2745}.chapter h2,dialog h2{font-size:clamp(38px,4.7vw,62px);max-width:860px;margin:18px 0 32px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:7%;align-items:start}.story{font:italic 34px/1.14 Georgia;letter-spacing:-.03em;margin:16px 0 24px}.bar{gap:8px;flex-wrap:wrap}.bar button{padding:8px 15px;font-size:15px;border-radius:32px;border:1px solid #182b275e}.bar button[aria-pressed=true]{background:#182b27;color:#fff}.script{padding:26px;border:1px solid #a9a99b;background:#fffdf6;box-shadow:5px 6px #dedbcf}.script p,details p{font-size:17px}.script p{padding:14px 0;border-bottom:1px dashed #182b2740}.script b{display:inline-block;min-width:65px;color:#a1381c}.script p:last-child{border-bottom:0}.line{display:grid;grid-template-columns:60px 1fr;gap:6px;border-top:1px solid #182b2750;padding:20px 0}.line small{padding-top:6px}.line p{font-size:17px}.line h3{letter-spacing:-.03em;margin-bottom:6px}.price{background:#f5d485;padding:32px;border-radius:14px}.price h3{font-size:40px;letter-spacing:-.05em}.price p{margin:14px 0}.price .buy{width:100%}.price .note{color:#44371b}details{padding:19px 0;border-top:1px solid #182b2733}summary{font-weight:600;cursor:pointer}details p{max-width:735px;margin:10px 0}footer{padding:28px 0 44px}[hidden]{display:none!important}
 @media(max-width:850px){.hero{grid-template-columns:1fr;gap:30px;padding:32px 0}.screen{justify-self:start;width:min(410px,98%)}.grid{grid-template-columns:1fr;gap:26px}.stats{display:grid;grid-template-columns:1fr 1fr}.brand{font-size:16px}.brand img{width:34px;height:34px}header{height:66px}nav a{display:none}nav .mono{font-size:10px}.hero h1{font-size:clamp(44px,10.6vw,73px);margin:14px 0}.lead{font-size:17px}.actions{margin-top:20px}.buy{padding:15px 17px;font-size:17px}.note{font-size:13px}.chapter{padding:44px 0}.overlay strong{font-size:28px}.overlay{padding:14px}.story{font-size:28px}.script,.price{padding:19px}.bar button{padding:7px 11px;font-size:14px}.mono,small{font-size:11px}.line{grid-template-columns:35px 1fr}.line p{font-size:16px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+h1{font-size:clamp(45px,5vw,74px);line-height:1.01;max-width:17ch}h1 em{font-style:italic}.hero{gap:3%}.hero .lead{max-width:540px}.hero>div,.screen,.grid>div{min-width:0}.cue{display:flex;gap:12px;align-items:center;color:#97371c;font-weight:650;margin-top:19px;text-align:left;line-height:1.2;font-size:16px}.circle{display:grid;place-items:center;border-radius:50%;border:1px solid;width:33px;flex-shrink:0;aspect-ratio:1;font-size:12px;padding-left:2px}.cue:hover{text-decoration:underline}.hero .actions{margin-top:19px}.demo{max-width:460px;justify-self:center;width:100%}.screen{width:100%;grid-template-columns:minmax(0,1fr) 23%}.tip{margin-top:13px;font-size:16px;line-height:1.42;padding-left:13px;border-left:3px solid #bd4823}.tip b{color:#99391e}.example{margin:-10px 0 28px;max-width:730px;font-size:20px}.bar button{font-weight:600}.price .buy{gap:7px}.note{font-size:14px}.script b{min-width:80px}.film video{background:#192e29}.jump{scroll-margin-top:15px}.episode{font-size:16px;display:inline-block;margin-top:10px;text-underline-offset:3px}.chapter h2{max-width:920px}.buy{gap:14px}.hero .tag{display:block} .hero h1.only-b{font-size:clamp(40px,4.6vw,65px)}
+@media(max-width:850px){.demo{justify-self:start}.hero{gap:26px}.hero h1{font-size:clamp(39px,10.6vw,61px);max-width:18ch}.hero .lead{font-size:17px}.hero h1.only-b{font-size:clamp(34px,9.5vw,52px)}.hero .note{font-size:13px}.hero .buy{width:100%}.hero .tag{letter-spacing:.04em}.example{font-size:17px}.stats{gap:18px}.stats small{letter-spacing:.01em}.grid{gap:24px}.screen{width:98%}.price .buy{font-size:16px}.pick span{font-size:12px}.overlay strong{font-size:26px}.note br{display:none}.chapter{padding:38px 0}.chapter h2{font-size:36px}}
+@media(max-width:385px){.buy,.price .buy{padding:13px;font-size:15px}.stats b{font-size:26px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.brand{font-size:14px}.pick span{font-size:10px}.bar button{font-size:13px;padding:6px 8px}}
 </style>
-<header class="wrap"><div class="brand"><img src="assets/tata.jpg" alt="">Diego × Soy Tata</div><nav><a href="#ejemplo">Ver el método</a><a href="#acceso">Qué incluye</a><span class="mono tag">US$20 / mes</span></nav></header>
+<header class="wrap"><div class="brand"><img src="assets/tata.jpg" alt="">Diego × Soy Tata</div><nav><a href="#ejemplo">Probar con otra historia</a><a href="#acceso">Qué incluye</a><span class="mono tag">US$20 / mes</span></nav></header>
 <main>
-<section class="hero wrap"><div><div class="mono tag">Dirección con IA &nbsp; / &nbsp; Edición fundadora</div>
-<h1>Convierte una idea en una <em>serie de Reels.</em></h1>
-<p class="lead">En Soy Tata contamos historias sin salir a cámara. Te enseño a dirigir tu primer video con IA y a planificar los próximos dos capítulos para tu marca, tu página o un cliente.</p>
-<div class="actions"><a class="buy" data-buy href="https://whop.com/checkout/plan_Sw21YVfwMlCw1">Quiero crear mi serie · US$20/mes <b>↗</b></a></div>
-<p class="note">Cobro mensual por Whop. Cancela antes de renovar.<br>Kit y guía desde el primer día. Herramientas de IA aparte.</p></div>
-<div class="screen"><div class="film"><video playsinline preload="none" poster="assets/medico.jpg" id="video" aria-label="Episodio de Soy Tata"></video><button class="overlay" id="play"><small id="ep"></small><span class="play">▶</span><span><strong id="title"></strong><small id="caption"></small></span></button></div><div class="rack" id="rack" aria-label="Elige un episodio"></div></div></section>
+<section class="hero wrap"><div><div class="mono tag only-a">Así hacemos los videos de Soy Tata</div><div class="mono tag only-b">Dirección con IA · Para quienes crean para marcas</div>
+<h1 class="only-a">Aprende a contar con IA la historia que <em>nadie grabó.</em></h1>
+<p class="lead only-a">¿Viste a José Gregorio caminando por París? Recreamos esa escena con IA. Soy Diego. Te enseño a convertir una nota de voz en un Reel de 45 segundos, desde la primera frase hasta el último corte.</p>
+<h1 class="only-b">Tu próximo cliente tiene una historia. <em>Conviértela en una película con IA.</em></h1>
+<p class="lead only-b">Parte de una nota de voz y crea un Reel de 45 segundos para su marca. Aprende a escribir el guion, recrear escenas y dirigir cada corte con el método detrás de más de 3 millones de reproducciones de Soy Tata.</p>
+<button class="cue" id="sample"><span class="circle" aria-hidden="true">▶</span>Ver cómo hicimos los primeros 9 segundos</button>
+<div class="actions"><a class="buy" data-buy href="https://whop.com/checkout/plan_Sw21YVfwMlCw1">Empezar por US$20 al mes <b>↗</b></a></div>
+<p class="note">Preventa · Hoy recibes el kit para ChatGPT o Claude y la guía. Cada mes, una clase nueva.<br> Cancela antes de renovar. Herramientas de IA aparte.</p></div>
+<div class="demo jump" id="escena"><div class="screen"><div class="film"><video playsinline preload="none" poster="assets/medico.jpg" id="video" aria-label="Episodio de Soy Tata"></video><button class="overlay" id="play"><small id="ep"></small><span class="play">▶</span><span><strong id="title"></strong><small id="caption"></small></span></button></div><div class="rack" id="rack" aria-label="Elige un episodio"></div></div>
+<p class="tip" id="tip" aria-live="polite"><b>Fíjate en el corte.</b> Cuando oyes «los maestros», pasamos de la calle al aula. Al hablar de bacteriología, ya ves a José Gregorio al microscopio.</p></div></section>
 <div class="numbers"><div class="wrap"><div class="stats"><div><b>+3 millones</b><small>Reproducciones</small></div><div><b>82</b><small>Reels publicados</small></div><div><b>77,6 mil</b><small>Seguidores</small></div><div><b>417 mil</b><small>Vistas de <a href="https://www.instagram.com/soy.tata.ai/reel/DgiwSuHR_5q/" target="_blank" rel="noopener">un episodio ↗</a></small></div></div>
 <p class="note">Cifras públicas de <a href="https://www.instagram.com/soy.tata.ai/reels/" target="_blank" rel="noopener">@soy.tata.ai</a> al 29 de diciembre de 2026. Las reproducciones acumuladas incluyen repeticiones. Cada proyecto tendrá sus propios resultados.</p></div></div>
-<section class="wrap chapter" id="ejemplo"><div class="mono tag">01 / Prueba el método &nbsp; · &nbsp; Ejemplo ficticio</div>
-<h2>Una panadería. Tres maneras de contar su historia.</h2>
+<section class="wrap chapter" id="ejemplo"><div class="mono tag">01 / Ahora te toca a ti · Ejemplo ficticio</div>
+<h2>Tu cliente te manda un audio. ¿Con qué imagen abres?</h2>
+<p class="example">«Diego, el día que abrimos la panadería ya habíamos vendido todo el pan. Mi hermana había pasado la noche tomando pedidos en el barrio».</p>
+<p class="example">Elige qué quieres hacer con ese audio. Mira cómo cambia la primera frase y qué grabarías para acompañarla.</p>
 <div class="grid"><div><div class="bar" id="tabs"><button>Marca</button><button>Página temática</button><button>Cortometraje</button></div><p class="story" id="hook"></p><p id="next"></p></div><div class="script"><small>Guion de dirección &nbsp; / &nbsp; Primeros 12 segundos</small><div id="shots" aria-live="polite"></div></div></div></section>
-<section class="wrap chapter" id="acceso"><div class="mono tag">02 / Tu primer proyecto</div><h2>Trae una historia. Vamos a hacer el primer capítulo.</h2>
+<section class="wrap chapter" id="acceso"><div class="mono tag">02 / Tu primer proyecto</div><h2>Así vas a montar tu primer Reel de 45 segundos.</h2>
 <div class="grid"><div>
-<div class="line"><small>01</small><div><h3>Prepara tu asistente</h3><p>Abre la guía de Tata en ChatGPT o Claude. Sigue el ejemplo con una nota de voz transcrita o con la historia que te contó tu cliente.</p></div></div>
-<div class="line"><small>02</small><div><h3>Dirige cada plano</h3><p>Elige el comienzo, escribe una narración de 45 segundos y decide qué se ve al oír cada frase. El kit te ayuda a preparar las instrucciones para generar las escenas que te falten.</p></div></div>
-<div class="line"><small>03</small><div><h3>Monta tu Reel y planea la serie</h3><p>En tu editor, combina voz, imágenes y subtítulos siguiendo la guía. Usa las dos preguntas que dejó abiertas tu historia para escribir los siguientes episodios.</p></div></div>
-</div><div class="price"><small>Acceso fundador · Preventa</small><h3>US$20 al mes</h3><p><b>Al entrar</b> recibes el kit de Soy Tata, la guía paso a paso y una plantilla de rodaje.</p><p><b>Cada mes</b> sumamos a la comunidad una clase práctica con un video desglosado plano por plano. La biblioteca irá creciendo desde la primera edición.</p><a class="buy" data-buy href="https://whop.com/checkout/plan_Sw21YVfwMlCw1">Empezar con mi historia <b>↗</b></a><p class="note">Renovación mensual. Puedes cancelar antes del próximo cobro. La generación de imágenes, video y voz puede requerir créditos aparte.</p></div></div>
+<div class="line"><small>01</small><div><h3>Elige entre dos comienzos</h3><p>Abre la guía en ChatGPT o Claude y pega la transcripción del audio. Compara dos primeras frases y la imagen que le corresponde a cada una.</p></div></div>
+<div class="line"><small>02</small><div><h3>Decide qué se ve en cada frase</h3><p>Marca en la plantilla qué fotos tienes y qué planos te faltan. Para cada escena que falte, prepara una toma con el teléfono o una instrucción para generarla con IA.</p></div></div>
+<div class="line"><small>03</small><div><h3>Corta al ritmo de la voz</h3><p>En tu editor, coloca primero la narración. Cambia de imagen en la palabra que elegiste, añade los subtítulos y exporta. Guarda dos preguntas de la historia para tus próximos Reels.</p></div></div>
+</div><div class="price"><small>Dirección con IA · Preventa</small><h3>US$20 al mes</h3><p><b>Hoy</b> descargas en Whop el kit de Soy Tata, la guía paso a paso y la plantilla de rodaje. Puedes empezar con tu voz y tres tomas de tu teléfono.</p><p><b>Cada mes</b> desarmamos un video en una clase nueva. Verás qué frase abre la historia, por qué cambia cada plano y cómo aplicar esos cortes a tu próximo proyecto.</p><a class="buy" data-buy href="https://whop.com/checkout/plan_Sw21YVfwMlCw1">Entrar por US$20 al mes <b>↗</b></a><p class="note">Renovación mensual. Puedes cancelar antes del próximo cobro. La generación de imágenes, video y voz puede requerir créditos aparte.</p></div></div>
 </section>
-<section class="wrap chapter"><div class="mono tag">03 / Antes de entrar</div><h2>Preguntas frecuentes</h2>
+<section class="wrap chapter"><div class="mono tag">03 / Antes de entrar</div><h2>¿Qué necesitas para empezar?</h2>
+<details><summary>¿Y si nunca he generado video con IA?</summary><p>Empieza con el ejemplo de la panadería y usa fotos o videos tuyos. Cuando te falte una escena, la guía te ayuda a describirla para que puedas crearla con la herramienta que elijas.</p></details>
 <details><summary>¿Tengo que aparecer en cámara o tener un clon?</summary><p>Puedes narrar con tu propia voz y trabajar con fotos, escenas creadas con IA o material de tu cliente. Si ya usas un clon autorizado, también puedes incorporarlo. El kit de CLON 30 se vende por separado.</p></details>
 <details><summary>¿La IA me entrega el video terminado?</summary><p>La guía te ayuda con el guion, las tomas, los prompts y el montaje. Tú generas o grabas las imágenes, eliges la voz y exportas desde tu editor. Necesitas acceso a ChatGPT o Claude y un editor de video.</p></details>
 <details><summary>¿Puedo empezar con un cliente?</summary><p>Sí. Elige una historia que puedas contar con su permiso, valida los hechos y usa imágenes y voces autorizadas. Identifica las recreaciones hechas con IA.</p></details>
 <details><summary>¿Cómo recibo mi kit y cómo cancelo?</summary><p>El cobro inicial es de US$20 y se renueva por US$20 al mes hasta que canceles. Al pagar, abre Whop con el correo de compra y entra en Soy Tata · Dirección con IA. El ZIP está en la segunda lección, junto al ejercicio guiado. Puedes gestionar la renovación desde tus membresías en Whop.</p></details>
 <details><summary>¿Qué parte está en preventa?</summary><p>Empiezas con el kit y la guía. Las clases se publicarán progresivamente. El primer proyecto es una pieza vertical corta. Las películas completas y la creación de clones quedan fuera de esta primera edición.</p></details>
 </section></main>
-<footer class="wrap mono">Soy Tata × Soluciones Artificiales &nbsp; · &nbsp; Dirección con IA &nbsp; · &nbsp; <a href="https://www.instagram.com/soy.tata.ai/">@soy.tata.ai</a></footer>
+<p class="wrap note">Medimos en conjunto visitas, clics en la muestra y clics de compra. Guardamos la versión en tu navegador para que veas la misma al volver.</p><footer class="wrap mono">Soy Tata × Soluciones Artificiales &nbsp; · &nbsp; Dirección con IA &nbsp; · &nbsp; <a href="https://www.instagram.com/soy.tata.ai/">@soy.tata.ai</a></footer>
 
 <script>
 const el=id=>document.getElementById(id),v=el('video'),p=el('play');
 const reels=[['medico','José Gregorio','El médico de los pobres','Capítulo 02','417 mil vistas',8],['renny','Renny','El muchacho de Valencia','Capítulo 01','239 mil vistas',6],['cisneros','Cisneros','Una maleta y un autobús','Capítulo 01','Historia de marca',9]];
-function choose(i){v.pause();v.controls=false;p.hidden=false;const [file,label,title,ep,caption,time]=reels[i];v.poster='assets/'+file+'.jpg';v.src='assets/'+file+'.mp4';el('title').textContent=title;el('ep').textContent=label+' / '+ep;el('caption').textContent=caption;p.setAttribute('aria-label','Reproducir '+title);[...el('rack').children].forEach((b,j)=>b.setAttribute('aria-pressed',i===j))}
+let sampleMode=false;
+const tip=el('tip'),initialTip=tip.innerHTML;
+const tips=[initialTip,'<b>Prueba con Renny.</b> Escucha la primera frase sin mirar la imagen. ¿Qué plano habrías elegido tú?','<b>Prueba con Cisneros.</b> Elige un objeto que cuente el origen de la marca. ¿Qué historia puedes contar con él?'];
+function choose(i){sampleMode=false;tip.innerHTML=tips[i];v.pause();v.controls=false;p.hidden=false;const [file,label,title,ep,caption,time]=reels[i];v.poster='assets/'+file+'.jpg';v.src='assets/'+file+'.mp4';el('title').textContent=title;el('ep').textContent=label+' / '+ep;el('caption').textContent=caption;p.setAttribute('aria-label','Reproducir '+title);[...el('rack').children].forEach((b,j)=>b.setAttribute('aria-pressed',i===j))}
 reels.forEach(([file,label,title,ep,caption,time],i)=>{let b=document.createElement('button');b.className='pick';b.innerHTML='<img alt="" src="assets/'+file+'.jpg"><span>'+label+'</span>';b.onclick=()=>choose(i);el('rack').append(b)});choose(0);
 p.onclick=async()=>{v.currentTime=0;v.controls=true;p.hidden=true;try{await v.play()}catch{p.hidden=false;v.controls=false}};v.onended=()=>{p.hidden=false;v.controls=false};
+const notes=['<b>0–3 s · París.</b> La torre nos ubica en París.','<b>3–4 s · Los maestros.</b> Corte al aula.','<b>4–6 s · El microscopio.</b> De la clase al oficio.','<b>6–9 s · Las manos.</b> Ahora vemos el trabajo de cerca.'];
+let last=-1;
+v.addEventListener('timeupdate',()=>{if(!sampleMode)return;let t=v.currentTime,k=t<3?0:t<4.2?1:t<6?2:3;if(last!==k){tip.innerHTML=notes[k];last=k}if(t>=9){sampleMode=false;v.pause();tip.innerHTML='<b>París → aula → microscopio → manos.</b> En nueve segundos pasamos de la ciudad al detalle. Prueba con tu audio. ¿Qué lugar, persona y gesto mostrarías? <a href="#ejemplo">Ver el ejemplo de la panadería ↓</a>'}});
+el('sample').onclick=async()=>{choose(0);sampleMode=true;last=0;tip.innerHTML=notes[0];el('escena').scrollIntoView({block:'center',behavior:'instant'});try{await v.play();p.hidden=true;v.controls=true}catch{sampleMode=false;p.hidden=false;tip.innerHTML=initialTip}};
 const examples=[
-['«Cuando la panadería de Rosa abrió por primera vez, ya había vendido todo el pan.»','En los próximos capítulos, cuenta quién hizo ese primer pedido y qué pasó el día que se les dañó el horno.','Sube la santamaría. El golpe del metal abre la escena.','La cámara recorre seis bandejas vacías. Se oye la voz de Rosa.','Una mano desdobla la libreta de encargos. Todas las líneas tienen el mismo nombre.'],
+['«El día que Rosa abrió su panadería, no le quedaba ni un pan para vender.»','En los próximos capítulos, cuenta quién hizo ese primer pedido y qué pasó el día que se les dañó el horno.','Sube la santamaría. El golpe del metal abre la escena.','La cámara recorre seis bandejas vacías. Se oye la voz de Rosa.','Una mano desdobla la libreta de encargos. Los pedidos llenan la página.'],
 ['«¿Por qué en este pueblo todo el mundo desayuna a las cinco?»','Sigue la ruta del primer autobús en el segundo capítulo. En el tercero, averigua por qué el pan tiene esa forma.','Un reloj de pared marca las 4:55 de la madrugada.','Corte a una fila de gente con uniforme en una calle a oscuras.','La luz del horno ilumina la primera bandeja. Afuera frena el autobús.'],
 ['«Cada madrugada, Rosa guardaba un pan para alguien que llevaba diez años sin venir.»','El segundo capítulo revela el nombre en la bolsa. El tercero muestra a la persona que por fin cruza la puerta.','Rosa envuelve un pan en papel. Se oye el lápiz al escribir.','La bolsa queda en primer plano mientras el local se vacía.','Suena la campanilla. Rosa alza los ojos. Corte antes de ver quién entró.']];
 const tabs=[...el('tabs').children];tabs.forEach((b,i)=>b.onclick=()=>{tabs.forEach(c=>c.setAttribute('aria-pressed',c===b));let [h,n,...a]=examples[i];el('hook').textContent=h;el('next').textContent=n;el('shots').innerHTML=a.map((s,k)=>'<p><b>'+['0–3 s','3–7 s','7–12 s'][k]+'</b>'+s+'</p>').join('')});tabs[0].click();
-const params=new URLSearchParams(location.search);
-const plans={"tata": "https://whop.com/checkout/plan_1S2ZySq1LyHFq", "web": "https://whop.com/checkout/plan_Sw21YVfwMlCw1", "diego": "https://whop.com/checkout/plan_rOhHFfY5jw9Hh"};
-const source=params.get('origen')||location.hash.slice(1);
-const channel=source==='diego'?'diego':source==='manychat'?'tata':params.get('utm_source')==='diego'?'diego':params.get('utm_source')==='tata'&&params.get('utm_medium')==='manychat'?'tata':'web';
-document.querySelectorAll('[data-buy]').forEach(a=>a.href=plans[channel]);
+const {side,channel,count,demo}=window.aprender;
+const plans={"a": {"web": "https://whop.com/checkout/plan_RzPrFvvwLknBo", "diego": "https://whop.com/checkout/plan_Hie2cEIq3KGHs", "tata": "https://whop.com/checkout/plan_TNSpYvPzpGhLc"}, "b": {"web": "https://whop.com/checkout/plan_XpjDdEkxbj4nC", "diego": "https://whop.com/checkout/plan_8pKbdDgr7z3Bj", "tata": "https://whop.com/checkout/plan_cN6MPkZGiyx2b"}};
+const url=plans[side][channel];
+document.querySelectorAll('[data-buy]').forEach(a=>{
+  if(!demo)a.href=url;
+  const start=()=>{count('view');count('click')};
+  a.addEventListener('click',start);
+  a.addEventListener('auxclick',e=>{if(e.button===1)start()});
+});
+el('sample').addEventListener('click',()=>{count('view');count('sample')});
+const seen=()=>count('view');
+document.addEventListener('visibilitychange',seen);
+window.addEventListener('pageshow',seen);
+seen();
 </script></html>
